@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sagar Gupta — Python Developer &amp; Data Science Portfolio</title>
+  <meta name="description"
+    content="An interactive scrollytelling Computer Science & Data Science portfolio where a single living visualization morphs across skills, project timelines, skill networks, and credentials.">
+
+  <!-- Typography: Newsreader (Optical Serif Display), DM Sans (Narrative UI), JetBrains Mono (Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const t = localStorage.getItem("cs_monograph_theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+</head>
+
+<body>
+  <!-- STICKY TOP BAR -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#intro" id="brandHomeBtn" aria-label="Scroll to top">
+        <span class="brand-mark" id="brandMonogram">CS</span>
+        <span class="brand-name" id="brandName">Monograph</span>
+      </a>
+
+      <nav class="chapter-nav" aria-label="Monograph chapters">
+        <a href="#intro" class="chap-link active" data-nav-chapter="0">Intro</a>
+        <a href="#skills" class="chap-link" data-nav-chapter="1">Skills</a>
+        <a href="#timeline" class="chap-link" data-nav-chapter="2">Timeline</a>
+        <a href="#network" class="chap-link" data-nav-chapter="3">Connections</a>
+        <a href="#certificates" class="chap-link" data-nav-chapter="4">Credentials</a>
+        <a href="#lab" class="chap-link" data-nav-section="lab">Mini-Lab</a>
+        <a href="#contact" class="chap-link" data-nav-chapter="5">Profile</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lens-wrap" title="Highlight skills, projects, and credentials for a specific role">
+          <label for="recruiterLensSelect" class="sr-only">Recruiter Lens</label>
+          <span class="lens-dot" id="lensDot" aria-hidden="true"></span>
+          <select id="recruiterLensSelect" class="lens-select" aria-label="Recruiter Lens role filter">
+            <option value="All">Lens: All Roles</option>
+          </select>
+        </div>
+
+        <button type="button" class="cmd-trigger" id="cmdTriggerBtn" aria-label="Open quick search">
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Toggle dark theme" title="Switch theme (Warm Paper / Matte Slate)">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+    </div>
+  </header>
+
+  <!-- Active Recruiter Lens Banner (only visible when a role is selected) -->
+  <div class="lens-banner" id="lensBanner" hidden>
+    <div class="lens-banner-inner">
+      <span id="lensBannerText"></span>
+      <div class="lens-banner-actions">
+        <button type="button" class="link-btn" id="lensPrintBtn">Print 1-Page Brief</button>
+        <button type="button" class="link-btn" id="lensClearBtn">Reset Lens &times;</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         SCROLLYTELLING MONOGRAPH (NARRATIVE COLUMN + STICKY MORPHING CANVAS)
+         ====================================================================== -->
+    <section class="monograph-wrap" id="monograph">
+      <!-- LEFT: SCROLLING STORY CHAPTERS -->
+      <div class="story-col">
+
+        <!-- CHAPTER 0: OPENING -->
+        <article class="chapter is-active" id="intro" data-chapter="0">
+          <div class="chapter-kicker">
+            <span class="chapter-num">00</span>
+            <span class="mono-label">Interactive Visual Essay</span>
+          </div>
+
+          <h1 class="essay-title">
+            A computer science portfolio that <em>thinks in data.</em>
+          </h1>
+
+          <p class="essay-lead" id="heroTagline"></p>
+
+          <p class="essay-body" id="heroBio"></p>
+
+          <div class="role-row" id="roleChips"></div>
+
+          <div class="hero-stats" id="heroStats"></div>
+
+          <div class="hero-actions">
+            <a href="#skills" class="btn btn-primary">Begin Reading <span class="btn-arrow">&darr;</span></a>
+            <a href="#lab" class="btn btn-outline">Jump to Mini-Lab</a>
+          </div>
+
+          <div class="scroll-cue" aria-hidden="true">
+            <span class="scroll-line"></span>
+            <span class="mono-muted">Scroll to morph the visualization</span>
+          </div>
+        </article>
+
+        <!-- CHAPTER 1: SKILLS GALAXY -->
+        <article class="chapter" id="skills" data-chapter="1">
+          <div class="chapter-kicker">
+            <span class="chapter-num">01</span>
+            <span class="mono-label">Core Toolkit</span>
+          </div>
+
+          <h2 class="chapter-title">
+            Every particle reassembles into the tools <em>actually used.</em>
+          </h2>
+
+          <p class="chapter-body">
+            Bubble area encodes self-assessed proficiency across Python, scientific computing, systems programming, and web interfaces. Hover any row below—or any bubble on the canvas—to inspect project usage.
+          </p>
+
+          <div class="inline-filters" id="skillsFilterBar"></div>
+
+          <div class="skill-ledger" id="skillsList"></div>
+        </article>
+
+        <!-- CHAPTER 2: PROJECT TIMELINE + SCRUBBER -->
+        <article class="chapter" id="timeline" data-chapter="2">
+          <div class="chapter-kicker">
+            <span class="chapter-num">02</span>
+            <span class="mono-label">Growth Over Time</span>
+          </div>
+
+          <h2 class="chapter-title">
+            Scrub from <em>2024 to 2026</em> to watch depth accumulate.
+          </h2>
+
+          <p class="chapter-body">
+            Projects plot chronologically by year (horizontal) and depth/benchmark index (vertical). Drag the timeline scrubber to isolate builds completed up to any year, or click a project to open its full technical dossier.
+          </p>
+
+          <div class="scrubber-box">
+            <div class="scrubber-top">
+              <span class="mono-label">Timeline Scrubber</span>
+              <span class="scrubber-readout" id="scrubberReadout">Through 2026</span>
+            </div>
+            <input type="range" id="yearScrubber" class="scrubber-range" min="2024" max="2026" step="1" value="2026"
+              aria-label="Filter projects up to selected year">
+            <div class="scrubber-ticks" id="scrubberTicks"></div>
+          </div>
+
+          <div class="inline-filters" id="projectsFilterBar"></div>
+
+          <div class="project-story-list" id="projectStoryList"></div>
+        </article>
+
+        <!-- CHAPTER 3: BIPARTITE SKILL -> PROJECT CONNECTIONS -->
+        <article class="chapter" id="network" data-chapter="3">
+          <div class="chapter-kicker">
+            <span class="chapter-num">03</span>
+            <span class="mono-label">Architecture Links</span>
+          </div>
+
+          <h2 class="chapter-title">
+            How languages, libraries, and builds <em>interlock.</em>
+          </h2>
+
+          <p class="chapter-body">
+            The same data points flatten into a two-column flow diagram linking core tools on the left to shipped repositories on the right. Select a skill chip below to trace every project powered by it.
+          </p>
+
+          <div class="inline-filters" id="networkFocusBar"></div>
+
+          <div class="connection-summary" id="connectionSummary"></div>
+        </article>
+
+        <!-- CHAPTER 4: CERTIFICATES RING -->
+        <article class="chapter" id="certificates" data-chapter="4">
+          <div class="chapter-kicker">
+            <span class="chapter-num">04</span>
+            <span class="mono-label">Verified Coursework</span>
+          </div>
+
+          <h2 class="chapter-title">
+            Formal credentials folded into a <em>single ring.</em>
+          </h2>
+
+          <p class="chapter-body">
+            Certificates group cleanly by specialization around the circumference. Filter by domain or hover any credential row to light up its segment.
+          </p>
+
+          <div class="inline-filters" id="certsFilterBar"></div>
+
+          <div class="cert-ledger" id="certsList"></div>
+        </article>
+
+        <!-- CHAPTER 5: PROFILE, EDUCATION & CONTACT -->
+        <article class="chapter" id="contact" data-chapter="5">
+          <div class="chapter-kicker">
+            <span class="chapter-num">05</span>
+            <span class="mono-label">Background &amp; Contact</span>
+          </div>
+
+          <h2 class="chapter-title" id="profileFullName">Your Name</h2>
+          <p class="profile-subline" id="profileTitle"></p>
+
+          <div class="edu-block" id="educationList"></div>
+
+          <div class="profile-meta-grid" id="profileHighlights"></div>
+
+          <div class="profile-link-row">
+            <a class="btn btn-primary" id="profileGithub" href="#" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            <a class="btn btn-outline" id="profileLinkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            <a class="btn btn-outline" id="profileResume" href="#" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+            <button type="button" class="btn btn-outline" id="printBriefBtn">Print Summary</button>
+          </div>
+
+          <div class="contact-box">
+            <div class="contact-box-head">
+              <span class="mono-label">Send a Note</span>
+              <span class="mono-muted" id="profileEmailDisplay"></span>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Name</span>
+                  <input type="text" name="senderName" required placeholder="Your name">
+                </label>
+                <label class="field">
+                  <span>Email</span>
+                  <input type="email" name="senderEmail" required placeholder="name@company.com">
+                </label>
+              </div>
+              <label class="field">
+                <span>Topic</span>
+                <select name="topic" class="field-select">
+                  <option value="Data Science / Analyst Role">Data Science / Data Analyst Role</option>
+                  <option value="Python / Web Development">Python / Web Development</option>
+                  <option value="Project Collaboration">Project Collaboration</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Message</span>
+                <textarea name="message" rows="3" required placeholder="Write a quick note..."></textarea>
+              </label>
+              <div class="contact-actions">
+                <button type="submit" class="btn btn-primary">Send Message</button>
+                <button type="button" class="btn btn-outline" id="copyEmailBtn">Copy Email</button>
+              </div>
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- RIGHT: STICKY MORPHING VISUAL STAGE -->
+      <aside class="stage-col" aria-label="Interactive morphing visualization">
+        <div class="stage-frame">
+          <div class="stage-head">
+            <span class="stage-chapter-tag" id="stageChapterTag">00 · Overview Constellation</span>
+            <span class="mono-muted" id="stageHint">Hover points to inspect</span>
+          </div>
+
+          <div class="stage-canvas-wrap" id="stageCanvasWrap">
+            <canvas id="morphCanvas"></canvas>
+            <div class="stage-caption" id="stageCaption"></div>
+          </div>
+
+          <div class="stage-foot">
+            <span class="mono-muted" id="stageMetricLeft"></span>
+            <div class="stage-dots" id="stageDots" aria-label="Chapter progress"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE MINI-LAB (LIVE CS & DATA SCIENCE PLAYGROUNDS)
+         ====================================================================== -->
+    <section class="lab-section" id="lab" aria-labelledby="labHeading">
+      <div class="lab-inner">
+        <div class="lab-header">
+          <div>
+            <div class="chapter-kicker">
+              <span class="chapter-num">LAB</span>
+              <span class="mono-label">Interactive Sandboxes</span>
+            </div>
+            <h2 id="labHeading" class="chapter-title">
+              Don't just read claims—<em>run the mechanics live.</em>
+            </h2>
+            <p class="chapter-body">
+              Three client-side playgrounds tied directly to Data Science, ML/AI Engineering, Data Analytics, and Core CS.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- SANDBOX 1: A* vs DIJKSTRA PATHFINDING -->
+          <div class="lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="mono-label">Sandbox 01 · C++ Graph Engine Tie-In</span>
+                <h3 class="lab-card-title">A* vs Dijkstra Pathfinding</h3>
+              </div>
+              <div class="lab-seg" role="group" aria-label="Pathfinding algorithm">
+                <button type="button" class="lab-seg-btn active" data-algo="astar">A*</button>
+                <button type="button" class="lab-seg-btn" data-algo="dijkstra">Dijkstra</button>
+              </div>
+            </div>
+
+            <p class="lab-card-desc">
+              Click or drag on the grid to paint walls, then run the solver to watch the frontier expand in real time.
+            </p>
+
+            <div class="grid-board-wrap">
+              <div class="path-grid" id="pathGrid" aria-label="Interactive pathfinding grid"></div>
+            </div>
+
+            <div class="lab-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="runPathBtn">Run Solver</button>
+              <button type="button" class="btn btn-outline btn-sm" id="mazePathBtn">Sample Maze</button>
+              <button type="button" class="btn btn-outline btn-sm" id="clearPathBtn">Clear Walls</button>
+              <div class="lab-readout" id="pathReadout">
+                <span>Visited: <strong id="pathVisited">0</strong></span>
+                <span>Path: <strong id="pathLength">—</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SANDBOX 2: POLARS vs PANDAS SCALING SIMULATOR -->
+          <div class="lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="mono-label">Sandbox 02 · Polars ETL Tie-In</span>
+                <h3 class="lab-card-title">Polars vs Pandas Scaling Model</h3>
+              </div>
+              <span class="mono-muted">Illustrative curve</span>
+            </div>
+
+            <p class="lab-card-desc">
+              Drag dataset size from 100K to 10M rows and switch workload type to compare lazy multi-threaded execution against single-threaded DataFrames.
+            </p>
+
+            <div class="inline-filters lab-op-pills" role="group" aria-label="Workload type">
+              <button type="button" class="filter-chip active" data-op="groupby">GroupBy Agg</button>
+              <button type="button" class="filter-chip" data-op="join">Multi-Join</button>
+              <button type="button" class="filter-chip" data-op="rolling">Rolling Window</button>
+            </div>
+
+            <div class="bench-slider-wrap">
+              <div class="scrubber-top">
+                <span class="mono-label">Dataset Size</span>
+                <span class="scrubber-readout" id="rowsReadout">2.5M rows</span>
+              </div>
+              <input type="range" id="rowsSlider" class="scrubber-range" min="1" max="100" step="1" value="25"
+                aria-label="Dataset row count in hundreds of thousands">
+              <div class="scrubber-ticks">
+                <span>100K</span>
+                <span>2.5M</span>
+                <span>5M</span>
+                <span>7.5M</span>
+                <span>10M</span>
+              </div>
+            </div>
+
+            <div class="bench-bars">
+              <div class="bench-row">
+                <div class="bench-row-top">
+                  <span class="bench-name">Polars (Lazy, Multi-Core)</span>
+                  <span class="bench-time" id="polarsTime">0.48s</span>
+                </div>
+                <div class="bench-track"><div class="bench-fill fill-polars" id="polarsBar"></div></div>
+              </div>
+
+              <div class="bench-row">
+                <div class="bench-row-top">
+                  <span class="bench-name">Pandas (Eager, Single-Thread)</span>
+                  <span class="bench-time" id="pandasTime">2.84s</span>
+                </div>
+                <div class="bench-track"><div class="bench-fill fill-pandas" id="pandasBar"></div></div>
+              </div>
+            </div>
+
+            <div class="bench-summary-strip">
+              <div class="bench-kpi">
+                <span class="mono-muted">Speedup</span>
+                <strong id="benchSpeedup">5.9&times;</strong>
+              </div>
+              <div class="bench-kpi">
+                <span class="mono-muted">Est. Polars RAM</span>
+                <strong id="polarsRam">0.42 GB</strong>
+              </div>
+              <div class="bench-kpi">
+                <span class="mono-muted">Est. Pandas RAM</span>
+                <strong id="pandasRam">1.35 GB</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- SANDBOX 3: MODEL THRESHOLD, CONFUSION MATRIX & ROC EXPLORER -->
+          <div class="lab-card lab-card-wide">
+            <div class="lab-card-head">
+              <div>
+                <span class="mono-label">Sandbox 03 &middot; Data Science &amp; ML/AI Engineer Tie-In</span>
+                <h3 class="lab-card-title">Model Threshold &amp; Confusion Matrix Explorer</h3>
+              </div>
+              <div class="lab-seg" role="group" aria-label="Threshold presets">
+                <button type="button" class="lab-seg-btn" data-th-preset="0.32">High Recall</button>
+                <button type="button" class="lab-seg-btn active" data-th-preset="0.50">Balanced (F1)</button>
+                <button type="button" class="lab-seg-btn" data-th-preset="0.72">High Precision</button>
+              </div>
+            </div>
+
+            <p class="lab-card-desc">
+              Real ML systems don't stop at accuracy. Drag the decision threshold to trade off False Positives vs. False Negatives on an imbalanced churn validation set (N = 1,000, 22% positive class).
+            </p>
+
+            <div class="threshold-layout">
+              <div class="th-left">
+                <div class="bench-slider-wrap">
+                  <div class="scrubber-top">
+                    <span class="mono-label">Decision Threshold</span>
+                    <span class="scrubber-readout" id="thReadout">0.50</span>
+                  </div>
+                  <input type="range" id="thresholdSlider" class="scrubber-range" min="0.05" max="0.95" step="0.01" value="0.50"
+                    aria-label="Classification decision threshold">
+                  <div class="scrubber-ticks">
+                    <span>0.05 (Catch all)</span>
+                    <span>0.50</span>
+                    <span>0.95 (High confidence)</span>
+                  </div>
+                </div>
+
+                <div class="cm-grid" aria-label="Confusion matrix">
+                  <div class="cm-corner"></div>
+                  <div class="cm-head">Pred: Positive</div>
+                  <div class="cm-head">Pred: Negative</div>
+
+                  <div class="cm-head cm-row-lbl">Actual: Pos</div>
+                  <div class="cm-cell cm-tp"><span class="cm-lbl">TP</span><strong id="cmTP">0</strong></div>
+                  <div class="cm-cell cm-fn"><span class="cm-lbl">FN (Missed)</span><strong id="cmFN">0</strong></div>
+
+                  <div class="cm-head cm-row-lbl">Actual: Neg</div>
+                  <div class="cm-cell cm-fp"><span class="cm-lbl">FP (False Alarm)</span><strong id="cmFP">0</strong></div>
+                  <div class="cm-cell cm-tn"><span class="cm-lbl">TN</span><strong id="cmTN">0</strong></div>
+                </div>
+
+                <div class="th-kpis">
+                  <div class="bench-kpi">
+                    <span class="mono-muted">Precision</span>
+                    <strong id="thPrecision">0%</strong>
+                  </div>
+                  <div class="bench-kpi">
+                    <span class="mono-muted">Recall</span>
+                    <strong id="thRecall">0%</strong>
+                  </div>
+                  <div class="bench-kpi">
+                    <span class="mono-muted">F1 Score</span>
+                    <strong id="thF1">0.00</strong>
+                  </div>
+                  <div class="bench-kpi">
+                    <span class="mono-muted">Est. Cost*</span>
+                    <strong id="thCost">$0</strong>
+                  </div>
+                </div>
+                <span class="mono-muted">*Illustrative cost model: Missed churn (FN) = $120, Retention offer (FP) = $25</span>
+              </div>
+
+              <div class="roc-wrap">
+                <div class="scrubber-top" style="margin-bottom:0.35rem">
+                  <span class="mono-label">ROC Curve (TPR vs. FPR)</span>
+                  <span class="mono-muted" id="rocAucReadout">AUC —</span>
+                </div>
+                <canvas id="rocCanvas" aria-label="ROC curve with active threshold marker"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="mono-muted" id="footerBrand">CS &amp; Data Science Monograph</span>
+      <span class="mono-muted">Press <kbd>Ctrl K</kbd> to jump anywhere &middot; <kbd>Esc</kbd> to close panels</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING CANVAS TOOLTIP -->
+  <div class="stage-tooltip" id="stageTooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- PROJECT DETAIL SLIDE-OVER DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="project-drawer" id="projectDrawer" aria-label="Project details" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="mono-label">Project Dossier</span>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close project details">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- CTRL+K COMMAND PALETTE -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick search and jump">
+      <div class="cmd-input-row">
+        <span class="cmd-icon" aria-hidden="true">&#8981;</span>
+        <input type="text" id="cmdInput" placeholder="Search skills, projects, certificates, or sections..." autocomplete="off">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- Print-only header note -->
+  <div class="print-only-note" id="printSummaryMeta" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
