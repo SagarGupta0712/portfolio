@@ -419,6 +419,37 @@ return (1.5 * hook + 2 * density + emotion + 2 * pace
         result:
           "Zero-framework vanilla HTML/CSS/JS site with instant canvas re-theming, zero-flash theme persistence, keyboard navigation, and clean light-mode print styling."
       }
+    },
+    {
+      id: "proj-writers-portfolio",
+      title: "The Sanctum — Author Portfolio (DRG)",
+      shortLabel: "Writer's Portfolio",
+      category: "Web Development",
+      year: 2026,
+      score: 78,
+      metricLabel: "Web Audio + Quiz UI",
+      stack: ["HTML5", "CSS3", "JavaScript"],
+      summary:
+        "Custom atmospheric author portfolio designed for my sister (a fiction writer — awaiting final book copy). Features themed book showcases, custom cover artwork, an interactive story-matching quiz (quiz.js), and a procedural Web Audio API pink-noise ambient sound synthesizer (audio.js).",
+      githubUrl: "https://github.com/SagarGupta0712/Wriers-Portfolio",
+      demoUrl: "",
+      codeSnippet: {
+        lang: "JAVASCRIPT",
+        filename: "audio.js",
+        code: `class SanctumAudio {
+  init() {
+    if (this.ctx) return;
+    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    this.pinkNoiseBuffer = this.createPinkNoiseBuffer();
+  }
+  createPinkNoiseBuffer() {
+    const bufferSize = 2 * this.ctx.sampleRate;
+    return this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+  }
+}`,
+        result:
+          "Zero-dependency Web Audio API ambience generator paired with a multi-question covenant quiz that scores and matches readers to books."
+      }
     }
   ],
 
