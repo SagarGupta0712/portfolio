@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
     email: "sagar.g0712@gmail.com",
     github: "https://github.com/SagarGupta0712",
     linkedin: "https://www.linkedin.com/in/sagar-gupta",
-    resumeUrl: "#",
+    resumeUrl: "./Sagar_Gupta_Resume.pdf",
     targetRoles: [
       "Data Analyst",
       "AI / ML Analyst",
