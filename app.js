@@ -224,6 +224,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("profileGithub").href = p.github;
     document.getElementById("profileLinkedin").href = p.linkedin;
     document.getElementById("profileResume").href = p.resumeUrl;
+    const dlBtn = document.getElementById("profileResumeDownload");
+    if (dlBtn) dlBtn.href = p.resumeUrl;
 
     document.getElementById("educationList").innerHTML = p.education
       .map(
@@ -595,15 +597,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const certs = nodes.filter((n) => n.kind === "cert");
 
     if (ch === 0) {
-      // Chapter 0: Organic constellation around the center monogram
+      // Chapter 0: Organic constellation around the center name
+      const isCompact = W < 460;
       nodes.forEach((n, i) => {
-        const ring = n.kind === "skill" ? minDim * 0.25 : n.kind === "project" ? minDim * 0.36 : minDim * 0.43;
+        const ring = isCompact
+          ? (n.kind === "skill" ? minDim * 0.36 : n.kind === "project" ? minDim * 0.43 : minDim * 0.47)
+          : (n.kind === "skill" ? minDim * 0.28 : n.kind === "project" ? minDim * 0.38 : minDim * 0.44);
         const total = n.kind === "skill" ? skills.length : n.kind === "project" ? projects.length : certs.length;
         const angle = (n.index / total) * Math.PI * 2 + (n.kind === "project" ? 0.35 : n.kind === "cert" ? -0.45 : 0);
         const lensMatch = matchesLens(n.kind, n.raw);
-        n.tx = cx + Math.cos(angle) * ring * (W > H ? 1.12 : 1);
-        n.ty = cy + Math.sin(angle) * ring * 0.88;
-        n.tr = n.kind === "skill" ? 9 : n.kind === "project" ? 7.5 : 5.5;
+        const maxRx = W / 2 - 14;
+        const maxRy = H / 2 - 14;
+        const rx = Math.min(maxRx, ring * (isCompact ? 1.55 : (W > H ? 1.15 : 1)));
+        const ry = Math.min(maxRy, ring * (isCompact ? 0.96 : 0.88));
+        n.tx = cx + Math.cos(angle) * rx;
+        n.ty = cy + Math.sin(angle) * ry;
+        n.tr = isCompact
+          ? (n.kind === "skill" ? 5 : n.kind === "project" ? 4.2 : 3)
+          : (n.kind === "skill" ? 9 : n.kind === "project" ? 7.5 : 5.5);
         n.tAlpha = lensMatch ? (n.kind === "skill" ? 0.92 : n.kind === "project" ? 0.8 : 0.55) : 0.14;
       });
     } else if (ch === 1) {
@@ -631,7 +642,8 @@ document.addEventListener("DOMContentLoaded", () => {
           const dist = activeIdx === 0 && count > 6 ? 0 : radiusBase * (0.85 + (activeIdx % 2) * 0.2);
           n.tx = cx + Math.cos(angle) * dist * (W > H * 1.15 ? 1.16 : 1);
           n.ty = cy + Math.sin(angle) * dist * 0.88;
-          n.tr = 11 + ((n.raw.proficiency - 60) / 40) * 19;
+          const rawR = 11 + ((n.raw.proficiency - 60) / 40) * 19;
+          n.tr = W < 460 ? Math.max(5.5, rawR * 0.52) : rawR;
           n.tAlpha = matchesLens("skill", n.raw) ? 0.96 : 0.18;
         }
       });
@@ -697,10 +709,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const topSkills = [...skills]
         .sort((a, b) => b.raw.proficiency - a.raw.proficiency)
         .slice(0, 9);
-      const padY = 44;
-      const usableH = Math.max(160, H - padY * 2 - 18);
-      const leftX = Math.max(106, W * 0.22);
-      const rightX = Math.min(W - 148, W * 0.72);
+      const padY = W < 460 ? 22 : 44;
+      const usableH = Math.max(110, H - padY * 2 - 8);
+      const leftX = W < 460 ? Math.max(66, W * 0.24) : Math.max(106, W * 0.22);
+      const rightX = W < 460 ? Math.min(W - 86, W * 0.72) : Math.min(W - 148, W * 0.72);
 
       skills.forEach((n) => {
         const idx = topSkills.indexOf(n);
@@ -846,13 +858,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // CHAPTER-SPECIFIC BACKDROP GUIDES
     if (ch === 0) {
       // Hairline constellation rings + center monogram
+      const isCompact0 = W < 460;
       ctx.save();
       ctx.strokeStyle = pal.hairline;
       ctx.lineWidth = 1;
       ctx.setLineDash([2, 6]);
-      [minDim * 0.25, minDim * 0.36].forEach((r) => {
+      const ringBases = isCompact0 ? [minDim * 0.36, minDim * 0.43] : [minDim * 0.28, minDim * 0.38];
+      ringBases.forEach((r) => {
+        const rx = Math.min(W / 2 - 14, r * (isCompact0 ? 1.55 : (W > H ? 1.15 : 1)));
+        const ry = Math.min(H / 2 - 14, r * (isCompact0 ? 0.96 : 0.88));
         ctx.beginPath();
-        ctx.ellipse(cx, cy, r * (W > H ? 1.12 : 1), r * 0.88, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
       });
       ctx.setLineDash([]);
@@ -874,14 +890,27 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       });
 
+      // Soft halo behind name so connecting hairlines never cut across letters
+      const titleText = data.profile.name === "Your Name" ? "CS Index" : data.profile.name;
+      const titleSize = isCompact0 ? 19 : 28;
+      const subSize = isCompact0 ? 8.5 : 10;
+      const bgGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, isCompact0 ? 78 : 112);
+      bgGrad.addColorStop(0, pal.surface);
+      bgGrad.addColorStop(0.72, hexToRgba(pal.surface, 0.9));
+      bgGrad.addColorStop(1, hexToRgba(pal.surface, 0));
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, isCompact0 ? 84 : 122, isCompact0 ? 34 : 52, 0, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.fillStyle = pal.ink;
-      ctx.font = `500 28px "Newsreader", Georgia, serif`;
+      ctx.font = `500 ${titleSize}px "Newsreader", Georgia, serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(data.profile.name === "Your Name" ? "CS Index" : data.profile.name, cx, cy - 6);
+      ctx.fillText(titleText, cx, cy - (isCompact0 ? 7 : 6));
       ctx.fillStyle = pal.ink3;
-      ctx.font = `500 10px "JetBrains Mono", monospace`;
-      ctx.fillText("LIVE PORTFOLIO DATA", cx, cy + 20);
+      ctx.font = `500 ${subSize}px "JetBrains Mono", monospace`;
+      ctx.fillText("LIVE PORTFOLIO DATA", cx, cy + (isCompact0 ? 12 : 20));
       ctx.restore();
     } else if (ch === 2) {
       // Timeline Axes
@@ -952,6 +981,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.restore();
     } else if (ch === 4) {
       // Certificate Ring Arc Segments
+      const isCompact4 = W < 460;
       const ringR = Math.min(W, H) * 0.31;
       const cats = [...new Set(data.certificates.map((c) => c.category))];
       let startAngle = -Math.PI / 2;
@@ -964,7 +994,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.beginPath();
         ctx.arc(cx, cy, ringR, startAngle + 0.04, startAngle + sweep - 0.04);
         ctx.strokeStyle = hexToRgba(DOMAIN_COLORS[cat] || pal.cobalt, active ? 0.38 : 0.10);
-        ctx.lineWidth = active ? 22 : 12;
+        ctx.lineWidth = isCompact4 ? (active ? 12 : 7) : (active ? 22 : 12);
         ctx.lineCap = "round";
         ctx.stroke();
         startAngle += sweep;
@@ -974,24 +1004,25 @@ document.addEventListener("DOMContentLoaded", () => {
         (c) => state.certsCategory === "All" || state.certsCategory === c.category
       ).length;
       ctx.fillStyle = pal.ink;
-      ctx.font = `400 44px "Newsreader", Georgia, serif`;
+      ctx.font = `400 ${isCompact4 ? 26 : 44}px "Newsreader", Georgia, serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(String(shown), cx, cy - 8);
+      ctx.fillText(String(shown), cx, cy - (isCompact4 ? 6 : 8));
       ctx.fillStyle = pal.ink3;
-      ctx.font = `500 10px "JetBrains Mono", monospace`;
-      ctx.fillText("CREDENTIALS", cx, cy + 26);
+      ctx.font = `500 ${isCompact4 ? 8 : 10}px "JetBrains Mono", monospace`;
+      ctx.fillText("CREDENTIALS", cx, cy + (isCompact4 ? 14 : 26));
       ctx.restore();
     } else if (ch === 5) {
+      const isCompact5 = W < 460;
       ctx.save();
       ctx.fillStyle = pal.ink;
-      ctx.font = `400 32px "Newsreader", Georgia, serif`;
+      ctx.font = `400 ${isCompact5 ? 22 : 32}px "Newsreader", Georgia, serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(data.profile.name === "Your Name" ? "Let's build something useful." : data.profile.name, cx, cy - 28);
+      ctx.fillText(data.profile.name === "Your Name" ? "Let's build something useful." : data.profile.name, cx, cy - (isCompact5 ? 12 : 28));
       ctx.fillStyle = pal.cobalt;
-      ctx.font = `500 11px "JetBrains Mono", monospace`;
-      ctx.fillText(data.profile.availability.toUpperCase(), cx, cy + 4);
+      ctx.font = `500 ${isCompact5 ? 8.5 : 11}px "JetBrains Mono", monospace`;
+      ctx.fillText(data.profile.availability.toUpperCase(), cx, cy + (isCompact5 ? 12 : 4), Math.max(160, W - 32));
       ctx.restore();
     }
 
@@ -1020,16 +1051,19 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.stroke();
 
       // Chapter-specific clean labels
-      if (ch === 1 && n.kind === "skill" && n.tAlpha > 0.25) {
+      const isCompactLbl = W < 460;
+      if (ch === 1 && n.kind === "skill" && n.tAlpha > 0.25 && (!isCompactLbl || isHovered || n.raw.proficiency >= 85)) {
         ctx.fillStyle = pal.ink;
-        ctx.font = `600 10.5px "DM Sans", sans-serif`;
+        ctx.font = `600 ${isCompactLbl ? 8.5 : 10.5}px "DM Sans", sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
-        ctx.fillText(n.raw.name, n.x, n.y + n.r + 5);
-        ctx.fillStyle = pal.ink3;
-        ctx.font = `500 9px "JetBrains Mono", monospace`;
-        ctx.fillText(`${n.raw.proficiency}%`, n.x, n.y + n.r + 18);
-      } else if (ch === 2 && n.kind === "project" && (isHovered || n.tAlpha > 0.7)) {
+        ctx.fillText(n.raw.name, n.x, n.y + n.r + 3);
+        if (!isCompactLbl) {
+          ctx.fillStyle = pal.ink3;
+          ctx.font = `500 9px "JetBrains Mono", monospace`;
+          ctx.fillText(`${n.raw.proficiency}%`, n.x, n.y + n.r + 18);
+        }
+      } else if (ch === 2 && n.kind === "project" && (isHovered || n.tAlpha > 0.7) && !isCompactLbl) {
         ctx.fillStyle = isHovered ? pal.coral : pal.ink2;
         ctx.font = `500 9.5px "JetBrains Mono", monospace`;
         ctx.textAlign = "center";
@@ -1038,8 +1072,8 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (ch === 3 && n.tAlpha > 0.15) {
         ctx.font =
           n.kind === "skill" && n.raw.name.toLowerCase() === state.networkFocusSkill.toLowerCase()
-            ? `600 10.5px "JetBrains Mono", monospace`
-            : `500 9.5px "JetBrains Mono", monospace`;
+            ? `600 ${isCompactLbl ? 8.5 : 10.5}px "JetBrains Mono", monospace`
+            : `500 ${isCompactLbl ? 8 : 9.5}px "JetBrains Mono", monospace`;
         ctx.fillStyle =
           n.kind === "skill" && n.raw.name.toLowerCase() === state.networkFocusSkill.toLowerCase()
             ? pal.cobalt
@@ -1047,10 +1081,10 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.textBaseline = "middle";
         if (n.kind === "skill") {
           ctx.textAlign = "right";
-          ctx.fillText(n.raw.name, n.x - 13, n.y);
+          ctx.fillText(n.raw.name, n.x - 9, n.y, isCompactLbl ? 60 : undefined);
         } else if (n.kind === "project") {
           ctx.textAlign = "left";
-          ctx.fillText(n.label, n.x + 13, n.y);
+          ctx.fillText(n.label, n.x + 9, n.y, isCompactLbl ? 76 : undefined);
         }
       }
 

@@ -70,11 +70,15 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 78px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
+  max-width: 100%;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -1884,31 +1888,52 @@ kbd {
 @media (max-width: 1040px) {
   .monograph-wrap {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
+    padding: 0 1.25rem;
   }
 
   .stage-col {
     order: -1;
-    position: sticky;
-    top: 62px;
-    height: 310px;
-    z-index: 30;
-    margin: 0 -1rem;
+    position: relative;
+    top: auto;
+    height: auto;
+    width: 100%;
+    z-index: 1;
+    margin: 1rem 0 0;
   }
 
   .stage-frame {
-    border-radius: 0 0 8px 8px;
-    padding: 0.65rem 1rem 0.55rem;
+    border-radius: 10px;
+    padding: 0.7rem 0.95rem 0.65rem;
   }
 
   .stage-canvas-wrap {
-    min-height: 190px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #morphCanvas {
+    flex: none;
+    height: 230px;
+    width: 100%;
+  }
+
+  .stage-caption {
+    position: static;
+    margin: 0.3rem 0 0.45rem;
+    font-size: 0.65rem;
+    line-height: 1.35;
   }
 
   .chapter {
     min-height: auto;
-    padding: 2.5rem 0 2.25rem;
+    padding: 2.25rem 0 2rem;
     opacity: 1;
+  }
+
+  .chapter:first-child {
+    padding-top: 1.25rem;
   }
 
   .lab-grid,
@@ -1923,12 +1948,84 @@ kbd {
 
 @media (max-width: 720px) {
   .topbar-inner {
-    padding: 0 1rem;
-    gap: 0.5rem;
+    height: auto;
+    min-height: 54px;
+    padding: 0.55rem 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.6rem;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .chapter-nav {
     display: none;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .lens-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .lens-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cmd-trigger kbd {
+    display: none;
+  }
+
+  .lens-banner {
+    top: 0;
+    position: relative;
+  }
+
+  .lens-banner-inner {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.69rem;
+    gap: 0.45rem;
+  }
+
+  .monograph-wrap {
+    padding: 0 0.95rem;
+  }
+
+  .stage-col {
+    height: auto;
+    margin-top: 0.75rem;
+  }
+
+  #morphCanvas {
+    height: 195px;
+  }
+
+  .stage-head {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+
+  .essay-title {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+  }
+
+  .chapter-title {
+    font-size: clamp(1.62rem, 6.5vw, 2.15rem);
   }
 
   .hero-stats,
@@ -1948,9 +2045,63 @@ kbd {
     padding-left: 0;
   }
 
+  .hero-actions .btn,
+  .profile-link-row .btn {
+    flex: 1 1 auto;
+  }
+
+  .cert-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .cert-right {
+    text-align: left;
+  }
+
+  .lab-section {
+    padding: 2.75rem 0;
+  }
+
+  .lab-inner,
+  .footer-inner {
+    padding: 0 0.95rem;
+  }
+
+  .lab-card {
+    padding: 1rem 1rem;
+  }
+
+  .lab-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .lab-readout {
     margin-left: 0;
     width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .cm-grid {
+    grid-template-columns: 62px 1fr 1fr;
+    gap: 4px;
+  }
+
+  .cm-cell {
+    padding: 0.55rem 0.35rem;
+  }
+
+  .cm-cell strong {
+    font-size: 1.4rem;
+  }
+
+  .cm-head {
+    font-size: 0.6rem;
+  }
+
+  .stage-tooltip {
+    display: none;
   }
 }
 

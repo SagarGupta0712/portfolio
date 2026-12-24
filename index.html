@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261225">
   <script>
     try {
       const t = localStorage.getItem("cs_monograph_theme");
@@ -229,7 +229,8 @@
           <div class="profile-link-row">
             <a class="btn btn-primary" id="profileGithub" href="#" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             <a class="btn btn-outline" id="profileLinkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-            <a class="btn btn-outline" id="profileResume" href="#" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+            <a class="btn btn-outline" id="profileResume" href="./Sagar_Gupta_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume &nearr;</a>
+            <a class="btn btn-outline" id="profileResumeDownload" href="./Sagar_Gupta_Resume.pdf" download="Sagar_Gupta_Resume.pdf">Download PDF &darr;</a>
             <button type="button" class="btn btn-outline" id="printBriefBtn">Print Summary</button>
           </div>
 
@@ -536,8 +537,8 @@
   <!-- Print-only header note -->
   <div class="print-only-note" id="printSummaryMeta" aria-hidden="true"></div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261225"></script>
+  <script src="app.js?v=20261225"></script>
 </body>
 
 </html>
