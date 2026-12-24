@@ -217,7 +217,7 @@ window.PORTFOLIO_DATA = {
       stack: ["Python", "FastAPI", "Streamlit", "SQLite", "NumPy"],
       summary:
         "Closed-loop AI code review system that reduces noisy PR comments via feedback memory retrieval, Bayesian threshold calibration per category, and automated negative-guideline distillation. Includes AST call-graph enrichment, hybrid BM25 + vector search, Streamlit observability dashboard, Docker setup, and an offline chronological replay harness (no future data leakage). Supports Gemini, Groq, Ollama, and offline mock modes.",
-      githubUrl: "",
+      githubUrl: "https://github.com/SagarGupta0712/self-improving-code-review-agent",
       demoUrl: "",
       codeSnippet: {
         lang: "PYTHON",
@@ -287,7 +287,7 @@ except ImportError:
       stack: ["Python", "FastAPI", "Pandas", "NumPy", "JavaScript"],
       summary:
         "Full-stack exploratory data analysis and multi-agent analytics platform pairing a FastAPI backend with a React + Vite + Chart.js interface. Automatically computes descriptive statistics, correlation matrices, histograms, and IQR-based outlier detection while orchestrating four specialized AI analysis agents.",
-      githubUrl: "",
+      githubUrl: "https://github.com/SagarGupta0712/dataforge-pro",
       demoUrl: "",
       codeSnippet: {
         lang: "PYTHON / PANDAS",
@@ -314,7 +314,7 @@ except ImportError:
       stack: ["Python", "FastAPI", "Pandas", "SQLite", "JavaScript"],
       summary:
         "Analytics web application with a FastAPI + Pandas + SQLite backend supporting CSV/Excel/Parquet uploads and a React + Chart.js frontend. Tracks KPIs, customers, orders, campaigns, reports, and built-in two-proportion A/B testing statistical significance via an Abramowitz–Stegun normal CDF implementation.",
-      githubUrl: "",
+      githubUrl: "https://github.com/SagarGupta0712/data-analyst-dashboard",
       demoUrl: "",
       codeSnippet: {
         lang: "PYTHON / STATS",
@@ -374,7 +374,7 @@ df.to_csv(CLEAN_DATA_PATH, index=False)`,
       stack: ["Python", "Streamlit", "NumPy"],
       summary:
         "Zero-cost, 100% local pipeline that converts long videos into captioned vertical (9:16) shorts using faster-whisper word-level transcription, FFmpeg rendering, and optional OpenCV face tracking. Ranks non-overlapping sentence windows by hook words, speaking pace (~2.7 wps sweet spot), audio energy dynamics, and filler penalty.",
-      githubUrl: "",
+      githubUrl: "https://github.com/SagarGupta0712/ai-shorts-clipper",
       demoUrl: "",
       codeSnippet: {
         lang: "PYTHON",
@@ -405,8 +405,8 @@ return (1.5 * hook + 2 * density + emotion + 2 * pace
       stack: ["HTML5", "CSS3", "JavaScript"],
       summary:
         "Scrollytelling personal portfolio with a Warm Paper / Matte Editorial Slate theme toggle, sticky morphing HTML5 canvas across 6 chapters, Recruiter Lens role filtering, Print 1-Page Brief, Ctrl+K quick search, shareable project dossier tabs, and interactive CS/ML sandboxes (A* vs Dijkstra, Polars vs Pandas, Threshold/ROC Explorer).",
-      githubUrl: "",
-      demoUrl: "",
+      githubUrl: "https://github.com/SagarGupta0712/portfolio",
+      demoUrl: "https://sagargupta0712.github.io/portfolio/",
       codeSnippet: {
         lang: "JAVASCRIPT",
         filename: "app.js",
