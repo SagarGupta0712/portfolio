@@ -431,7 +431,7 @@ return (1.5 * hook + 2 * density + emotion + 2 * pace
       stack: ["HTML5", "CSS3", "JavaScript"],
       summary:
         "Custom atmospheric author portfolio designed for my sister (a fiction writer — awaiting final book copy). Features themed book showcases, custom cover artwork, an interactive story-matching quiz (quiz.js), and a procedural Web Audio API pink-noise ambient sound synthesizer (audio.js).",
-      githubUrl: "https://github.com/SagarGupta0712/Wriers-Portfolio",
+      githubUrl: "https://github.com/SagarGupta0712/writers-portfolio",
       demoUrl: "",
       codeSnippet: {
         lang: "JAVASCRIPT",
