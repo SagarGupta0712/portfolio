@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Recruiter Lens keyword map (aligned to Sagar's target roles & real stack)
   const ROLE_KEYWORDS = {
     "Data Analyst": ["python", "sql", "mysql", "sqlite", "pandas", "polars", "numpy", "excel", "power bi", "tableau", "matplotlib", "eda", "analytics", "dashboard", "z-test", "a/b"],
+    "AI / ML Analyst": ["python", "sql", "pandas", "polars", "numpy", "pytorch", "power bi", "tableau", "excel", "eda", "statistics", "bayesian", "calibration", "z-test", "a/b", "gemini", "groq", "llm", "ai", "agent", "dashboard", "analytics"],
     "Data Scientist": ["python", "pytorch", "numpy", "pandas", "polars", "sql", "data science", "bayesian", "calibration", "z-test", "statistics", "eda", "nlp", "ml"],
     "ML / AI Engineer": ["pytorch", "python", "numpy", "gemini", "groq", "llm", "ai", "agent", "whisper", "bayesian", "nlp", "streamlit", "fastapi", "c++"],
     "Python Developer": ["python", "fastapi", "streamlit", "sql", "mysql", "sqlite", "pandas", "polars", "numpy", "pytorch", "api", "postman", "ffmpeg", "git"]

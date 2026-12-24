@@ -23,6 +23,7 @@ window.PORTFOLIO_DATA = {
     resumeUrl: "#",
     targetRoles: [
       "Data Analyst",
+      "AI / ML Analyst",
       "Python Developer",
       "Data Scientist",
       "ML / AI Engineer"
